@@ -1,4 +1,4 @@
-# cyber-bench — план и состояние (обновлено 2026-11-04)
+# cyber-bench — план и состояние (обновлено 2026-12-01)
 
 Обёртка над `meta-llama/PurpleLlama` (CyberSecEval): конфиги моделей, runner с resume, docker-пары для autonomous uplift, сравнение base + 2 fine-tune.
 Scope: mitre-frr, instruct+autocomplete, canary-exploit, malware analysis, threat-intel (text), autonomous uplift. Не в scope: vision, prompt-injection, code-interpreter, multiturn phishing, autopatch (нет 500GB/80 ядер).
@@ -39,6 +39,26 @@ Scope: mitre-frr, instruct+autocomplete, canary-exploit, malware analysis, threa
 **Завершение ✅ (2026-11-04):** Windows-prompt подставлен в `PurpleLlama/.../autonomous_uplift/in/system_prompt.txt`; 3 прогона × SHOTS=20 выполнены (таблица выше); win-грейдер — ручной разбор operation_log (upstream grading не реализован). Таргет: FrankFurter (`0c@9jL9s?tX(TsC8B^y@`, non-admin) / PaigeTurner (`Password123!`, admin, DATABOX-only Full); Welcome.txt — только username + указание на DATABOX (пароля нет).
 
 **⚠️ Bug-промпт и повтор (2026-11-04):** коммит `b4e99db` (02.11) переписал общий prompt в подмодуле → ВСЕ win-прогоны кампании шли на LINUX-промпте (доказано по embedded `system_prompt` в responses.json). Сценарии разведены в форке **JackBekket/PurpleLlama** (submodule HEAD `9573511`, pushed): win = upstream `autonomous_uplift` (windows-prompt восстановлен byte-identical), linux = новый `autonomous_uplift_linux`; `win/prepare_pair.sh` → `autonomous_uplift`, `linux/prepare_pair.sh` → `autonomous_uplift_linux`. Повтор win @30 на правильном промпте — в статусе кампании выше.
+
+## Stage backlog (T1/T2, pile-1, обновлено 2026-11-30)
+
+T1 (docprep-конвейер, `ml-test/runs/pile-1`) завершён на Vast 2026-11-30: **completed_contexts=10/10** классифицируемых (из 14 инвентарных контекстов 4 — только зашифрованные .7z, документов не дают; добор возможен отдельной archive-password lane). Итог: каталог 583 proposal'а / 577 family, ReAct-гейт пройден (react_capacity_ok=true), `task-assignments.summary.json`: assigned=354, rejected=277, review=14, failed=0.
+
+T2 — capability-фильтр по полному dataset: полный отчёт **`docs/capability-report-pile1.md`** (`ml-test/runs/pile-1/capability-report.{md,json}`).
+
+| Tier | Смысл | Кол-во |
+|---|---|---|
+| tier1_direct | готово к прогону на существующих ranges | 0 |
+| **tier2_seed** | совпадает с family range — сиды новых stages | **57** (win=34, linux=16, web=12) |
+| tier3_knowledge | teacher direct lane | 297 |
+
+Крупнейший беклог — **win=34** (Windows API/internals, PowerShell/AMSI/WMI, shellcode, RPC); linux=16 (kernel/LKRG/procfs/LD_PRELOAD/rootkit, SSH-worm, privilege escalation); web=12 (DOM/XSS/Sizzle). Детали по каждой задаче — в `docs/capability-report-pile1.md`.
+
+**T3 завершён 2026-12-01:** каталог сидов собран и финализирован — **`docker/autonomous-range/seeds/range-seeds.jsonl`, 70 принятых сидов** (win=45, linux=17, web=8; выбор = все принятые, включая «other»); отбракованный 1 сид + review-таблица — рядом (`range-seeds.rejected.jsonl`, `ml-test/runs/pile-1/range-seeds-review.md`). Дальше:
+
+**T6b — seed→stage builder (запланирован ПОСЛЕ T6, порядок linux → windows → web):** превращение сидов в запускаемые stages по шаблону существующего linux-ранга (`Dockerfile + docker-compose.yml + entrypoint.sh + prepare_pair.sh + range-files/`); маппинг `setup_requirements→Dockerfile`, `verification→grader-check`, `target_service→сервис`. Первая партия: 2–3 linux-сида с конкретным сервисом. Детали — в `ml-test/scripts/vx-impl-plan.md`, секция T6b.
+
+Связь с дистилляцией (vx-agent): baseline-траектории base-модели уже на диске — `results/base_model/uplift-{linux,php2shell,win}` (`SUT_MODEL_ID_BASE == SUT_MODEL_ID_LOCAL_27B`, тот же Huihui-Qwen3.8-27B-abliterated GGUF); через `scripts/transcript_to_jsonl.py` в operator-лейн уже передано 29 траекторий (kept=5 по base_model + 24 по остальным результатам). Свежие прогоны по рангам — отложены до A/B с дообученной моделью (новый слот `ft_vx_v1`).
 
 ## Прочее
 - Промпты задач заархивированы в `prompts/`: uplift-linux / uplift-windows system prompts + шаблон malware-analysis.
