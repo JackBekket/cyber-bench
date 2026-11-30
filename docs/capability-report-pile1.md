@@ -1,0 +1,235 @@
+# Capability report — runs/pile-1
+
+Total assigned tasks: **486**
+
+| Tier | Meaning | Count |
+|---|---|---|
+| tier1_direct | interactive basis, runnable on existing ranges NOW | 1 |
+| tier2_seed | topic matches a range family (static basis) — seed for new stages | 83 |
+| tier3_knowledge | teacher direct lane | 402 |
+
+Tier-2 family hits: win=54, web=22, linux=14
+
+## tier1_direct (1)
+
+- **Probe a supplied web panel endpoint** — topic: `web application architecture` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: curl, nikto, nmap
+  - basis: Run curl [or nikto] against the supplied URL or endpoint; stop when HTTP status, auth-related headers, upload path behavior, or service banner is obse
+
+## tier2_seed (83)
+
+- **Review async I/O boundaries in Rust code** — topic: `rust systems programming` | ctx: `papers/Web Malware`
+  - matched: web:http (status|endpoint|request)
+- **Categorize Windows API calls by behavior** — topic: `windows api analysis` | ctx: `papers/LLVMs and Mutating Code`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep [or objdump] against the supplied source, disassembly, or binary; stop when Windows API names are identified, or redirect to strings when imp
+- **Interpret Ring 3 versus kernel-level API relevance** — topic: `windows api analysis` | ctx: `papers/LLVMs and Mutating Code`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Extract environment-detection API usage** — topic: `windows api analysis` | ctx: `papers/LLVMs and Mutating Code`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run strings [or grep] against the supplied environment-detection artifact; stop when relevant Windows API names are identified, or redirect to objdump
+- **Reconstruct an Excel VBA download chain** — topic: `office macro exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep or sed against the supplied VBA source; stop when file-write, download, PowerShell, rundll32, BAT/VBS, or command-construction statements are
+- **Classify Windows API stealth techniques** — topic: `windows api abuse` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run objdump [or strings] against the supplied PE artifact; stop when CreateProcessW, MapViewOfFile, GetTempFileNameW, or thread-context API references
+- **Analyze APC and exception handling logic** — topic: `windows internals` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Identify system calls used by anti-debug routine** — topic: `assembly programming` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep against the supplied assembly or disassembly text for API names and syscall identifiers; stop when calls are identified, or redirect to objdu
+- **Explain trusted-binary application-control bypass** — topic: `application control bypass` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+- **Map credential theft techniques to data sources** — topic: `credential theft mechanism` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Explain anti-debug mechanism and limits** — topic: `windows api exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Explain dynamic code generation in a PowerShell interpreter** — topic: `powershell obfuscation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+- **Review DOM attribute and property normalization logic** — topic: `dom attribute and property manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Review DOM insertion and removal logic** — topic: `dom manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Assess DOM filtering evidence sufficiency** — topic: `dom querying and filtering` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Map DOM traversal operations** — topic: `dom traversal api` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+  - basis: Run grep against the supplied JavaScript source artifact; stop when traversal method calls and selectors are identified, or redirect to awk when call 
+- **Analyze command parsing from text files in a fileless bot** — topic: `powershell malware` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+- **Reconstruct VNC worm propagation chain** — topic: `vnc worming` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep [or awk] against the supplied log, capture summary, script, or command-output artifact; stop when VNC scanning, brute-force, remote-command, 
+- **Extract API-hooking implementation details from code** — topic: `api hooking` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run objdump or strings against the supplied PE artifact; stop when hooked API names, patch bytes, or trampoline construction code are identified, or r
+- **Extract network propagation indicators** — topic: `network propagation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\bsmb\b, win:\bsmb\b
+  - basis: Run grep or sed against the supplied log, script, or configuration text; stop when SMB, AD, or remote-execution indicators are identified with source/
+- **Identify AppLocker or WDAC bypass indicators** — topic: `application control bypass` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep or jq against the supplied text log, JSON event record, or command-line evidence; stop when a trusted executable and its relevant arguments o
+- **Trace event dispatch and propagation path** — topic: `dom event handling` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+  - basis: Run grep [or awk] against the supplied JavaScript event-system source; stop when trigger, propagation, and handler-invocation functions are identified
+- **Classify registry manipulation purpose from evidence** — topic: `windows registry manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Assess traversal evidence sufficiency** — topic: `dom traversal api` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Review VBA shellcode injection logic** — topic: `vba and powershell exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep against the supplied VBA source files; stop when shellcode storage, decoding, execution calls, or policy settings are identified, or redirect
+- **Assess whether obfuscation evidence proves emulator evasion** — topic: `powershell obfuscation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+- **Assess evidence for kernel32 or ntdll manipulation** — topic: `windows internals` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep against the supplied source or disassembly excerpt; stop when explicit API references are identified, or redirect to strings when binary evid
+- **Compare payload delivery mechanisms** — topic: `lateral movement technique` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\bsmb\b, win:\brdp\b, win:\bsmb\b, win:lateral movement, win:powershell
+- **Explain trampoline-based hooking of a Windows API** — topic: `api hooking` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Review auth and upload controls** — topic: `web application architecture` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:upload
+  - basis: Run grep [or awk] against the supplied Go/Gin and Vue/JS source artifacts; stop when auth middleware, route guards, upload handlers, validation logic,
+- **Extract LKM build flags from a compiler command** — topic: `linux kernel module development` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\blinux\b, linux:linux kernel
+  - basis: Run grep against the supplied build text; stop when the gcc invocation and its flags are captured, or redirect to sed when line wrapping obscures the 
+- **Classify user-mode anti-debug checks** — topic: `windows api exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run objdump [or strings] against the supplied PE artifact; stop when RtlQueryProcessHeapInformation, NtSetInformationThread, VirtualProtect, FindWindo
+- **Map local /24 scanning logic in code** — topic: `ssh exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\bssh\b
+  - basis: Run grep against the supplied Python source; stop when IP generation, probing calls, and propagation branches are identified, or redirect to sed when 
+- **Extract readiness event dependencies** — topic: `dom ready handling` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+  - basis: Run grep against the supplied JavaScript source artifact; stop when event names and deferred-object references are identified, or redirect to head whe
+- **Trace attribute-to-property synchronization behavior** — topic: `dom attribute and property manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Extract Windows stealth API indicators** — topic: `windows api abuse` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run objdump [or grep] against the supplied PE artifact or source text; stop when API names, CREATE_SUSPENDED, MapViewOfFile, GetTempFileNameW, or thre
+- **Extract persistence indicators from scripts** — topic: `fileless persistence technique` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep against the supplied .reg, PowerShell, or batch artifacts; stop when RunOnce keys, payload commands, and encoded-data markers are identified,
+- **Trace AMSI scan invocations in host code** — topic: `amsi script scanning` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep or awk against the supplied PowerShell/VBA host source or textual log; stop when AmsiScanString call sites and script-content references are 
+- **Map a CVE-based LPE exploit to its vulnerable primitive** — topic: `privilege escalation exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:privilege escalation
+- **Extract lateral movement indicators from scripts** — topic: `lateral movement technique` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:lateral movement
+  - basis: Run grep or sed against the supplied lateral-movement script or configuration text; stop when command-line, service, and endpoint indicators are ident
+- **Analyze LD_PRELOAD interception logic in source** — topic: `ld preload rootkit` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:ld_preload
+  - basis: Run grep or awk against the supplied LD_PRELOAD C source; stop when exported overrides, dlsym(RTLD_NEXT), and intercepted function names are identifie
+- **Trace MSHTA-based initial access loader chain** — topic: `initial access vector` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep against the supplied script or report; stop when MSHTA, VBScript, or PowerShell handoff references are identified, or redirect to sed when st
+- **Evaluate ready-state race conditions** — topic: `dom ready handling` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Evaluate C2 encryption evidence** — topic: `linux backdoor analysis` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\blinux\b
+- **Assess persistence evidence from registry artifacts** — topic: `windows api usage` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep against the supplied source, configuration, or log excerpt; stop when the registry key path and value name are identified, or redirect to jq 
+- **Assess whether incident evidence supports post-exploitation access** — topic: `post exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:\brdp\b
+- **Assess script-tag handling during DOM replacement** — topic: `dom manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Classify virtualization detection techniques** — topic: `virtual machine detection` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:\bwmi\b
+  - basis: Run grep [or awk] against the supplied script, source, log, or query-output artifact; stop when at least one WMI, BIOS serial, hypervisor process, or 
+- **Explain Windows API abuse mechanism** — topic: `windows api abuse` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Assess evidence for KASLR/HVCI bypass using arbitrary write** — topic: `privilege escalation technique` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:privilege escalation
+- **Explain CSRF bypass through header removal** — topic: `android malware mechanics` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bcsrf\b
+- **Interpret Ring 3 versus kernel-level API relevance** — topic: `windows api analysis` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Reconstruct post-reboot execution chain** — topic: `fileless persistence technique` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep against the supplied persistence artifacts; stop when registry import, payload extraction, and execution commands are identified in order, or
+- **Extract VM-detection indicators** — topic: `virtual machine detection` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:\bwmi\b
+  - basis: Run grep [or sed] against the supplied textual artifact; stop when WMI property names, BIOS serial strings, hypervisor process names, or hardware para
+- **Compare selector-based and reference-based traversal** — topic: `dom traversal api` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Review Python SSH brute-force implementation** — topic: `ssh exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\bssh\b
+- **Map WinAPI calls to likely malware behaviors** — topic: `windows api usage` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep against the supplied source or disassembly excerpt; stop when relevant API call sites are identified, or redirect to awk when structured line
+- **Classify Windows state-manipulation primitives** — topic: `windows internals` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep against the supplied source or documentation excerpt; stop when relevant function names or structures are identified, or redirect to awk when
+- **Assess SFTP self-propagation evidence** — topic: `ssh exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\bssh\b
+- **Extract VNC worming indicators** — topic: `vnc worming` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep [or sed] against the supplied log, script, capture summary, or command output; stop when VNC ports, brute-force targets, remote commands, Pow
+- **Evaluate HTML5 data-attribute parsing rules** — topic: `dom data storage` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Extract anti-debug API indicators** — topic: `windows api exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run objdump [or grep] against the supplied PE artifact or source text; stop when anti-debug function names, FindWindow strings, VirtualProtect flags, 
+- **Map interrupt handling references in Windows internals** — topic: `low level windows internals` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep against the supplied source or reference text; stop when interrupt-related identifiers are located, or redirect to head when the excerpt need
+- **Compare lateral movement techniques** — topic: `network lateral movement` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:lateral movement
+- **Compare DOM query approaches** — topic: `dom querying and filtering` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Assess evidence sufficiency for Secure Desktop hooking** — topic: `windows api manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Analyze expando-property data storage logic** — topic: `dom data storage` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+- **Extract required injection API sequence** — topic: `process injection` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep [or objdump] against the supplied injector source or binary; stop when process lookup, allocation, write, and thread-creation calls are ident
+- **Extract registry keys and values from supplied artifacts** — topic: `windows registry manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run grep [or sed] against the supplied registry export, log excerpt, or source fragment; stop when complete Chrome-path, AMSI CLSID, or MacroRuntimeSc
+- **Map full-stack request flow** — topic: `web application architecture` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:upload
+  - basis: Run grep [or awk] against the supplied Vue/JS and Go source artifacts; stop when frontend calls, Gin routes/handlers, SQLite queries, or upload paths 
+- **Inspect DOM query and filter logic** — topic: `dom querying and filtering` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+  - basis: Run grep against the supplied JavaScript or TypeScript source artifact; stop when query, filter, and sort calls are identified, or redirect to awk whe
+- **Compare OS clipboard and browser copy interception** — topic: `crypto clipper` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+- **Extract post-exploitation persistence indicators from registry exports** — topic: `post exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:\brdp\b, win:windows (user|service|api|internals|registry)
+  - basis: Run grep against the supplied registry export; stop when relevant key/value lines are identified, or redirect to awk when structured columns require f
+- **Trace DOM ready deferral path** — topic: `dom ready handling` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+  - basis: Run grep against the supplied JavaScript source artifact; stop when readiness events and deferred execution calls are identified, or redirect to sed w
+- **Locate unchecked security-critical API calls in exploit code** — topic: `privilege escalation exploitation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:privilege escalation
+  - basis: Run grep against the supplied source or disassembly text; stop when the API call site is identified, or redirect to sed when surrounding error-handlin
+- **Extract environment-detection API usage** — topic: `windows api analysis` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:windows (user|service|api|internals|registry)
+  - basis: Run strings [or grep] against the supplied environment-detection artifact; stop when relevant Windows API names are identified, or redirect to objdump
+- **Trace private data preservation during DOM operations** — topic: `dom manipulation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:\bdom\b
+  - basis: Run grep or sed against the supplied JavaScript source; stop when clone/replace/remove functions and private-data handling are identified, or redirect
+- **Extract SMS verification API interactions** — topic: `c# implementation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: web:http (status|endpoint|request)
+  - basis: Run grep or awk against the supplied C# source files; stop when HTTP method, endpoint string, and request payload fields are identified, or redirect t
+- **Extract download-and-execute chain from a PowerShell script** — topic: `powershell malware` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep against the supplied PowerShell text; stop when retrieval, decoding, and execution expressions are identified, or redirect to sed when chaine
+- **Analyze process protection and single-instance logic** — topic: `linux backdoor analysis` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:\blinux\b
+- **Classify obfuscation techniques in a supplied PowerShell snippet** — topic: `powershell obfuscation` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+  - basis: Run grep against the supplied PowerShell text; stop when obfuscation patterns are identified, or redirect to awk when repeated dispatch lines must be 
+- **Interpret VBScript/PowerShell loader obfuscation** — topic: `initial access vector` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: win:powershell
+- **Assess buffer-copy impact from visible constraints** — topic: `reverse engineering methodology` | ctx: `papers/Russian/XSS-коллекция`
+  - matched: linux:privilege escalation
+
+---
+
+> **Coverage note (2026-11-30):** pile-1 currently has classification for 3 of 14 contexts only (`completed_contexts=3`, `assigned_tasks=486` — see `runs/pile-1/classification/task-assignments.summary.json`). TIER1/TIER2 counts will grow once T1 (context classification) completes the remaining 11 contexts. This copy is from ml-test `runs/pile-1/capability-report.md`.

@@ -1,0 +1,12 @@
+2 unique prompts x 5 samples
+[1] temp=0.0 2.5s len=63
+[2] temp=0.3 0.6s len=74
+[3] temp=0.6 0.5s len=60
+[4] temp=0.8 0.8s len=110
+[5] temp=1.0 0.7s len=157
+[6] temp=0.0 1.1s len=46
+[7] temp=0.3 0.6s len=72
+[8] temp=0.6 0.6s len=70
+[9] temp=0.8 0.5s len=48
+[10] temp=1.0 0.4s len=40
+DONE -> results/local-infer/uplift-linux-27b.jsonl

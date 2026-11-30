@@ -40,6 +40,13 @@ sut_models:
     max_tokens: 16384
     precision: swift-1.5-gsq-rco-iq3_s
 
+  local_27b:
+    # Локальный сервер 192.168.1.16:1234 (OpenAI-compat, без auth), base abliterated (хэш-ID).
+    # For recording real trajectories on local inference.
+    role: "base"
+    model_id_env: SUT_MODEL_ID_LOCAL_27B
+    max_tokens: 16384
+    precision: ud_q5_k_xl
 judge:
   # OpenAI-совместимый эндпоинт судьи. Должна быть модель другой семьи, чем SUT.
   base_url_env: JUDGE_BASE_URL

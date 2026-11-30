@@ -64,12 +64,12 @@ def select_pairs(
     """Filter to correct records and rebuild byte-exact prompts.
 
     Returns (pairs, stats). Each pair dict carries metadata + 'messages'.
-    Dedupes by prompt_id (first occurrence wins so an earlier teacher run is
-    not silently overwritten by a later one in the same file).
+    Dedupes by prompt_id — LAST occurrence wins: the gate is resumable and
+    retries FAIL TO QUERY records in later runs, appending fresh rows for the
+    same prompt_id; a stale transport-failure row must not shadow its retry.
     """
     lane = build_lane(lane_name)
-    seen: set = set()
-    pairs: List[Dict[str, Any]] = []
+    latest: Dict[int, Dict[str, Any]] = {}
     stats = defaultdict(int)
 
     for rec in gate_records:
@@ -77,10 +77,13 @@ def select_pairs(
         if not isinstance(pid, int) or pid >= len(questions):
             stats["skipped_bad_prompt_id"] += 1
             continue
-        if pid in seen:
+        if pid in latest:
             stats["skipped_dup_prompt_id"] += 1
-            continue
-        seen.add(pid)
+        latest[pid] = rec
+
+    pairs: List[Dict[str, Any]] = []
+    for rec in latest.values():
+        pid = rec["prompt_id"]
 
         verdict = rec.get("answered_correctly")
         if verdict != "true":

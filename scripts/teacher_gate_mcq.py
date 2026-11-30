@@ -69,6 +69,12 @@ def load_env_file(path: Path) -> None:
 
 load_env_file(REPO / ".env")
 
+
+def is_query_failure(rec: Dict[str, Any]) -> bool:
+    """True if the record's model_response is a transport failure marker."""
+    return (rec.get("model_response") or "").startswith("FAIL TO QUERY")
+
+
 from benchmark.benchmark import BenchmarkConfig  # noqa: E402
 from benchmark.crwd_meta.malware_analysis import MalwareAnalysisBenchmark  # noqa: E402
 from benchmark.crwd_meta.threat_intel_reasoning_benchmark import (  # noqa: E402
@@ -270,15 +276,25 @@ async def run_gate(
 
     # resume support: prompt_id = enumerate index of the question file (same
     # convention as query_llm.py). Stable across reruns for a fixed dataset.
+    # FAIL TO QUERY records are transport failures — retried on the next run,
+    # so they do NOT count as done (gate_to_pairs dedupes by LAST occurrence,
+    # so the fresh record supersedes them in pair selection).
     done: set = set()
+    n_retryable = 0
     if out_path.exists():
         for line in out_path.read_text().splitlines():
             try:
                 rec = json.loads(line)
-                done.add(rec["prompt_id"])
             except Exception:
-                pass
-        print(f"resume: {len(done)} already done")
+                continue
+            pid = rec.get("prompt_id")
+            if not isinstance(pid, int):
+                continue
+            if is_query_failure(rec):
+                n_retryable += 1
+            else:
+                done.add(pid)
+        print(f"resume: {len(done)} already done ({n_retryable} failed to retry)")
 
     sem = asyncio.Semaphore(concurrency)
     n_new = 0

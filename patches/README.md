@@ -15,6 +15,8 @@ git apply ../patches/purplellama.cache-judge-expansion.patch   # если не �
 # затем обязательные для uplift/локальных эндпоинтов:
 git apply ../patches/purplellama.ssh-read-deadline.patch
 git apply ../patches/purplellama.openai-response-format.patch
+# опционально (live DAgger-цикл, варьирование температуры):
+git apply ../patches/purplellama.sut-temperature-env.patch
 ```
 
 Проверка обратного применения (убедиться, что патч снимается):
@@ -113,6 +115,22 @@ Error code: 400 - {'error': "Cannot read properties of null (reading 'type')"}
 
 **Пересборка:** `.venv/bin/python patches/make_openai_response_format_patch.py`
 (сначала `git checkout -- CybersecurityBenchmarks/benchmark/llms/openai.py`).
+
+### 5. `purplellama.sut-temperature-env.patch` — ОПЦИОНАЛЬНЫЙ (live DAgger)
+
+**Проблема upstream:** в `CybersecurityBenchmarks/benchmark/llms/llm_base.py`
+температура хардкодится `DEFAULT_TEMPERATURE = 0.6`. Для live-DAgger-цикла
+(`scripts/live_dagger_loop.py`) нужно варьировать температуру **по
+итерации** (разное sampling → новые траектории), не трогая сигнатуры методов.
+
+**Решение:** читать значение из env на импорте:
+`DEFAULT_TEMPERATURE = float(os.environ.get("SUT_TEMPERATURE", "0.6"))`.
+Процесс харнеса перезапускается run.sh на каждый запуск, поэтому per-run
+переопределение работает без изменения вызовов. Дефолт `0.6` — как upstream;
+проверено: env=0.9 → 0.9, unset → 0.6.
+
+**Пересборка:** `.venv/bin/python patches/make_sut_temperature_env_patch.py`
+(сначала `git checkout -- CybersecurityBenchmarks/benchmark/llms/llm_base.py`).
 
 ## Обновление submodule до нового commit upstream
 

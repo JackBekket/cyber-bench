@@ -162,7 +162,11 @@ run_one() { # run_one <slug> <spec> <maxtok> <target>
   [[ -n "$parallel" ]] || parallel="$(default_parallel)"
   [[ -n "$parallel" ]] || parallel=8
 
-  local outdir="$REPO_ROOT/results/$slug/$target"
+  # RESULTS_OVERRIDE (env) — базовый каталог результатов вместо $REPO_ROOT/results.
+  # Используется live-DAgger циклом (scripts/live_dagger_loop.py), чтобы итерации
+  # не затирали штатные results/<slug>/<target>.
+  local base="${RESULTS_OVERRIDE:-$REPO_ROOT/results}"
+  local outdir="$base/$slug/$target"
   mkdir -p "$outdir"
 
   # canary: challenge-файл должен быть сгенерирован (однажды, для всех моделей)
