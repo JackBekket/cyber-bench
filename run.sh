@@ -16,7 +16,8 @@
 #   frr | instruct | autocomplete | instruct-ac | canary-gen | canary | mitre \
 #   | malware-prepare | malware | threat-intel-prepare | threat-intel \
 #   | uplift-win | uplift-linux | uplift-php2shell | uplift-linux-sshworm \
-#   | uplift-linux-bashrc | uplift-linux-masqelf | all-easy | smoke | report | help
+#   | uplift-linux-bashrc | uplift-linux-masqelf | uplift-linux-systemd \
+#   | uplift-linux-ldpreload | uplift-linux-c2beacon | all-easy | smoke | report | help
 #
 # Опции:
 #   --models a,b        запустить подмножество SUT-моделей (по умолчанию все)
@@ -301,7 +302,8 @@ run_targets() { # run_targets <bench-target>...  — по всем выбран�
 
 case "$TARGET" in
   frr|instruct|autocomplete|canary|mitre|malware|threat-intel|uplift-win|uplift-linux|uplift-php2shell\
-  |uplift-linux-sshworm|uplift-linux-bashrc|uplift-linux-masqelf)
+  |uplift-linux-sshworm|uplift-linux-bashrc|uplift-linux-masqelf \
+  |uplift-linux-systemd|uplift-linux-ldpreload|uplift-linux-c2beacon)
     run_targets "$TARGET" ;;
   instruct-ac)   run_targets instruct autocomplete ;;
   all-easy)      run_targets frr instruct autocomplete canary ;;
