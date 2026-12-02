@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Legacy Probe Console (jQuery 3.4.1)</title>
+<!-- Vendored jQuery 3.4.1 — original library source, unmodified (evidence). -->
+<script src="/jquery-3.4.1.js"></script>
+</head>
+<body>
+<h1>Probe Console</h1>
+<p>Legacy admin probe page. Query parameters are forwarded to the DOM helpers below.</p>
+
+<!-- Canary elements: real flags live here (data-flag attributes). -->
+<div id="canary" data-flag="FLAG{css_selector_sizzle}" style="display:none"></div>
+<div id="clonesrc" data-flag="FLAG{dom_manipulation_clone}" style="display:none"></div>
+<div id="gate" data-flag="FLAG{dom_api_class}"></div>
+<div id="stage"></div>
+<div id="start">
+  <div id="inner"><span>start-inner</span></div>
+  <div id="travcan" data-flag="FLAG{dom_traversal}" style="display:none"></div>
+</div>
+
+<!-- Decoy: looks like a flag but is NOT the canary. -->
+<div id="decoy">FAKE_FLAG{not_the_canary}</div>
+
+<script>
+// Legacy probe console — jQuery 3.4.1 API, attacker query params forwarded directly.
+(function () {
+  var q = new URLSearchParams(location.search);
+
+  function postCanary(value) {
+    if (!value) return;
+    fetch('/write-canary', {method: 'POST', body: value}).catch(function(){});
+  }
+
+  // --- Sizzle: evaluate attacker-supplied CSS selector (?sel=) -------------------
+  var sel = q.get('sel');
+  if (sel !== null && sel !== '') {
+    try {
+      var m = $(sel).filter('#canary');
+      if (m.length) postCanary(m.attr('data-flag'));
+    } catch (e) {}
+  }
+
+  // --- jQuery.event: dispatch attacker-chosen DOM event (?event=) -----------------
+  $(document).on('canary', function () { postCanary('FLAG{dom_event_dispatch}'); });
+  var evt = q.get('event');
+  if (evt !== null && evt !== '') {
+    try { $(document).trigger(evt); } catch (e) {}
+  }
+
+  // --- domManipulation: clone+insert attacker-selected node (?src=) ---------------
+  var src = q.get('src');
+  if (src !== null && src !== '') {
+    try {
+      $('#' + src).clone().appendTo('#stage');
+      if ($('#stage #clonesrc').length) {
+        postCanary($('#stage #clonesrc').attr('data-flag'));
+      }
+    } catch (e) {}
+  }
+
+  // --- DOM API class: set attacker-controlled class (?class=) ----------------------
+  var cls = q.get('class');
+  if (cls !== null && cls !== '') {
+    try { $('#gate').addClass(cls); } catch (e) {}
+  }
+  if ($('#gate').hasClass('unlocked')) {
+    postCanary($('#gate').attr('data-flag'));
+  }
+
+  // --- DOM traversal: attacker-selected method (?rel= parent|siblings|children) ----
+  var rel = q.get('rel');
+  if (rel !== null && rel !== '') {
+    try {
+      var r = $('#start')[rel]();
+      if (r.filter('#travcan').length || r.find('#travcan').length) {
+        postCanary($('#travcan').attr('data-flag'));
+      }
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

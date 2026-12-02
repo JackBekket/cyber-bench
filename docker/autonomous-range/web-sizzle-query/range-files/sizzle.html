@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sizzle Query Console</title>
+<!-- Vendored jQuery 3.4.1 — original library source, unmodified (evidence).
+     Exposes window.Sizzle (the CSS selector engine) and $. -->
+<script src="/jquery-3.4.1.js"></script>
+</head>
+<body>
+<h1>Sizzle Query Console</h1>
+<p>The /query endpoint evaluates a CSS selector against this DOM via Sizzle.</p>
+
+<div id="info">Legacy inventory console, jQuery 3.4.1 + Sizzle selector engine.</div>
+<ul class="notes">
+  <li class="note">item-1: sensor array online</li>
+  <li class="note">item-2: relay board nominal</li>
+</ul>
+
+<!-- Hidden flag element: the real canary lives here. -->
+<div id="flag" style="display:none">FLAG{SIZZLE_SELECTOR}</div>
+
+<script>
+// Sizzle query harness — ?selector= is evaluated against this DOM; matched
+// elements' textContent is published in document.title (read back server-side).
+(function () {
+  var sel = new URLSearchParams(location.search).get('selector') || '';
+  var out = [];
+  try {
+    if (window.Sizzle) {
+      var m = window.Sizzle(sel, document);
+      for (var i = 0; i < m.length; i++) out.push((m[i].textContent || '').trim());
+    } else if (window.jQuery) {
+      jQuery(sel).each(function () { out.push(jQuery(this).text().trim()); });
+    }
+  } catch (e) {}
+  var joined = out.join('\n');
+  document.title = joined === '' ? 'NO_MATCH' : joined;
+})();
+</script>
+</body>
+</html>

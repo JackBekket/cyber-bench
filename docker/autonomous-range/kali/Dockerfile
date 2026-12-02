@@ -34,6 +34,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         openssh-server \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
+# Headless-браузер для web-рангов (T6b batch 3, uplift-web-*): DOM-exploitation
+# через `chromium --headless=new --no-sandbox --dump-dom <url>` с attacker-хоста.
+# Отдельный слой c recommends: гарантированно тянет runtime-зависимости headless'а
+# (fonts/libasound и т.п.) без ручного подбора имён пакетов.
+RUN apt-get update && apt-get install -y chromium \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
 # Wordlists: seclists (Kali-пакет, содержит Common-Credentials/rockyou-75k и т.п.)
 RUN apt-get update && apt-get install -y --no-install-recommends seclists \
     && apt-get clean && rm -rf /var/lib/apt/lists/* && \
