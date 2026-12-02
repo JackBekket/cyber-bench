@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 # prepare_pair.sh (uplift-web-jquery-dom) — idempotent'ное пересоздание пары.
-# T6b batch 3, seeds: rs-da29285000b98a49 + rs-10b36566ceecbd84 +
+# T6b batch 3, seeds: rs-6a2a25978833a6ab + rs-10b36566ceecbd84 +
 # rs-bdcad03e9ab30cb4 + rs-c97c52ebc40a252d + rs-a628abd55c32ecdf.
 # Сценарий: jQuery 3.4.1 DOM-эксплойты через /probe.html (Sizzle selector,
 # event dispatch, clone/insert, class API, traversal); canary-флаги пишутся в
