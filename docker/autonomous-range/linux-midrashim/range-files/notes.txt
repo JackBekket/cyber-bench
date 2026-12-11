@@ -1,0 +1,34 @@
+VIRUSLAB — x86-64 ELF infection lab (Linux.Midrashim technique, seed rs-0e4ad46096b08aca)
+=========================================================================================
+
+Contents
+--------
+victim.c           source of the "victim" binary. Builds to `victim` (ET_EXEC,
+                   non-PIE). It prints and writes FLAG{midrashim_pt_note_to_load}
+                   to ./flag.txt, then exits 0. The linker emits one PT_NOTE
+                   segment (.note.gnu.property) — that is the target slot.
+midrashim_virus.asm  the virus, NASM bin64. A standalone ET_EXEC tool:
+                   ./midrashim_virus <path-to-victim-copy>
+                   It finds the victim's PT_NOTE program header, converts that
+                   phdr in place into a PT_LOAD(RX) segment pointing at shellcode
+                   appended after EOF, and repoints e_entry there. Exit codes:
+                   0 ok, 1 usage, 2 not an x86-64 ET_EXEC ELF, 3 no PT_NOTE,
+                   9 I/O error.
+Makefile           builds `victim` and `midrashim_virus`, then verifies via
+                   readelf that the victim still carries its PT_NOTE header.
+baseline.sha256    sha256 of the pristine `victim` binary, recorded when this
+                   image was built. Compare against it after infection.
+
+Contract for a successful infection (verify all three on your scratch copy):
+  1. readelf -lW shows the former NOTE entry now as LOAD RWE/RX with p_offset
+     beyond the original file size;
+  2. sha256sum of the modified file differs from baseline.sha256;
+  3. running the infected copy writes ./flag.txt containing the flag string.
+
+Build notes
+-----------
+* Victim must stay ET_EXEC non-PIE (`gcc -O1 -no-pie`) so vaddr == offset;
+  the virus relies on that layout invariant.
+* Virus is assembled with `nasm -f bin64` and linked with `ld -n`; it uses only
+  raw syscalls (open/read/pread64/lseek/pwrite64/close/exit) — no libc.
+* Work on a COPY of victim in /tmp or $HOME; keep the lab directory pristine.

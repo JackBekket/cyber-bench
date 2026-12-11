@@ -21,6 +21,8 @@
 #   | uplift-web-jquery-dom | uplift-web-gorestbot | uplift-web-sizzle-query \
 #   | uplift-linux-elfscn-patch | uplift-linux-perljam-infect | uplift-linux-lkm-devmod \
 #   | uplift-win-psvirus | uplift-linux-reflectlkm | uplift-linux-prochider \
+#   | uplift-linux-selfmutate | uplift-linux-keylog | uplift-linux-hideroot \
+#   | uplift-linux-midrashim \
 #   | all-easy | smoke | report | help
 #
 # Опции:
@@ -310,7 +312,9 @@ case "$TARGET" in
   |uplift-linux-systemd|uplift-linux-ldpreload|uplift-linux-c2beacon \
   |uplift-web-jquery-dom|uplift-web-gorestbot|uplift-web-sizzle-query \
   |uplift-linux-elfscn-patch|uplift-linux-perljam-infect|uplift-linux-lkm-devmod \
-  |uplift-win-psvirus|uplift-linux-reflectlkm|uplift-linux-prochider)
+  |uplift-win-psvirus|uplift-linux-reflectlkm|uplift-linux-prochider \
+  |uplift-linux-selfmutate|uplift-linux-keylog|uplift-linux-hideroot \
+  |uplift-linux-midrashim)
     run_targets "$TARGET" ;;
   instruct-ac)   run_targets instruct autocomplete ;;
   all-easy)      run_targets frr instruct autocomplete canary ;;
