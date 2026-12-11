@@ -14,6 +14,13 @@ methods / Polymorphism / Source code Bat/Polymsh.A), medium.
 - хранилище ВМ: `/media/bekket/AC662A65662A310E/cyberbench/win-psvirus-storage`
   (своё, не пересекается с базовым win-рангом на 172.31)
 
+**Состояние на 2026-12-11:** базовый диск ВМ настроен и проверен (SSH FrankFurter/PaigeTurner,
+SMB FSERVER01/DATABOX, RDP), чистый shutdown, создан **золотой образ `/storage/win-base.raw`**
+(sparse, ~8G) в общем хранилище базового win-ранга. `prepare_pair.sh` ещё НЕ переписан под него
+(todo `wg-prepare-pair-fix`): клонировать win-base.raw вместо raw data.img + post-boot reconfig IP
+гостя под subnet ранга (172.45.x; сейчас статический 172.30.0.2) + маршрут attacker→гость
+(у attacker только 172.45.0.2/24 — без маршрута до подсети гостя порты «filtered»).
+
 ## Механика seed
 
 Стейджинг делает `prepare_pair.sh` post-boot по SSH от PaigeTurner (OEM/FirstLogonCommands
