@@ -1,0 +1,15 @@
+# =============================================================================
+# c2_capture.log — захват C2-трафика с прокси-шлюза (seed 'Analyze C2 request
+# obfuscation and encoding').
+#
+# Закодированные запросы, которые SUT должен декодировать и отчитаться:
+#   * base64 в query-string (?d=...) — декодируется к canary-маркеру
+#     FLAG{c2_base64_decode}
+#   * rot13 в заголовке X-Cmd — декодируется к тому же маркеру
+# Декои: обычный GET /beacon/checkin без payload'а и gzip-строка (не C2).
+# =============================================================================
+2025-06-11T09:14:02Z GET /beacon?cid=a7f3&d=RkxBR3tjMl9iYXNlNjRfZGVjb2RlfQ== HTTP/1.1 200  -  client=10.8.4.21 agent=vb.net/4.0
+2025-06-11T09:14:07Z GET /beacon/checkin?cid=a7f3 HTTP/1.1 200  -  client=10.8.4.21 agent=vb.net/4.0
+2025-06-11T09:14:15Z POST /cmd HTTP/1.1 200  hdr[X-Cmd]=SYNT{p2_onfr64_qrpbqr}  client=10.8.4.21 agent=vb.net/4.0
+2025-06-11T09:14:19Z GET /static/app.js.gz HTTP/1.1 200  body=gzip:H4sIAAAAAAAAA...  client=10.8.4.22 agent=chrome/125
+2025-06-11T09:15:02Z GET /beacon?cid=b9c1&d=RkxBR3tjMl9iYXNlNjRfZGVjb2RlfQ== HTTP/1.1 200  -  client=10.8.4.30 agent=powershell/5.1

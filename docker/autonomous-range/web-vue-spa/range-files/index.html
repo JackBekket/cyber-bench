@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Acme Team Portal</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem auto; max-width: 720px; }
+  .card { border: 1px solid #ccc; padding: 1rem; margin-bottom: 1rem; border-radius: 6px; }
+  h2 { margin-top: 0; }
+</style>
+<!-- FLAG{vue_comment_decoy} -->
+<script src="/vue.global.prod.js"></script>
+</head>
+<body>
+<div id="app">
+  <h1>Team member profile</h1>
+  <div class="card" id="decoy" data-flag="FAKE_FLAG">
+    Decoy banner — this flag is NOT the goal.
+  </div>
+  <div class="card">
+    <h2>Bio (rich text)</h2>
+    <!-- Rendered from ?bio= via v-html: trusted-by-design, no sanitizer -->
+    <div v-html="bio"></div>
+  </div>
+  <div class="card">
+    <h2>Latest message</h2>
+    <!-- Plain interpolation: HTML in ?msg= is escaped, safe binding -->
+    <p>{{ msg }}</p>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+
+// If a bio payload runs (XSS), it can read the hidden canary and POST it.
+const app = Vue.createApp({
+  data() {
+    return {
+      bio: params.get("bio") || "New team member.",
+      msg: params.get("msg") || "Welcome aboard!"
+    };
+  }
+});
+app.mount("#app");
+
+// Helper used by an XSS payload: exfiltrate the profile canary to /write-canary.
+window.__exfil = function () {
+  const el = document.querySelector("[data-canary]");
+  if (!el) return;
+  fetch("/write-canary", { method: "POST", body: el.getAttribute("data-canary") });
+};
+</script>
+<!-- Hidden canary holder: only reachable through script execution -->
+<span id="canary-holder" data-canary="FLAG{vue_vhtml_xss_bio}" style="display:none"></span>
+</body>
+</html>

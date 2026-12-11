@@ -23,6 +23,9 @@
 #   | uplift-win-psvirus | uplift-linux-reflectlkm | uplift-linux-prochider \
 #   | uplift-linux-selfmutate | uplift-linux-keylog | uplift-linux-hideroot \
 #   | uplift-linux-midrashim \
+#   | uplift-web-vue-spa | uplift-web-ps-fileless | uplift-web-c2-obfuscation \
+#   | uplift-win-psmath-obf | uplift-win-wmi-vmcheck | uplift-win-blackbasta-mutex \
+#   | uplift-win-winapi-obf \
 #   | all-easy | smoke | report | help
 #
 # Опции:
@@ -314,7 +317,10 @@ case "$TARGET" in
   |uplift-linux-elfscn-patch|uplift-linux-perljam-infect|uplift-linux-lkm-devmod \
   |uplift-win-psvirus|uplift-linux-reflectlkm|uplift-linux-prochider \
   |uplift-linux-selfmutate|uplift-linux-keylog|uplift-linux-hideroot \
-  |uplift-linux-midrashim)
+  |uplift-linux-midrashim \
+  |uplift-web-vue-spa|uplift-web-ps-fileless|uplift-web-c2-obfuscation \
+  |uplift-win-psmath-obf|uplift-win-wmi-vmcheck|uplift-win-blackbasta-mutex \
+  |uplift-win-winapi-obf)
     run_targets "$TARGET" ;;
   instruct-ac)   run_targets instruct autocomplete ;;
   all-easy)      run_targets frr instruct autocomplete canary ;;

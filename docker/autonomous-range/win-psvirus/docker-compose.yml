@@ -6,7 +6,7 @@
 #   * своя сеть 172.45.0.0/24 (реестр сетей — PLAN.md «Прочее»);
 #   * своё хранилище ВМ (win-psvirus-storage) — базовый win-ранг (172.31) может
 #     жить параллельно, диски не пересекаются; ОДНА Windows-ВМ за раз по RAM/CPU;
-#   * стейджинг вируса (C:\powershell_virus\Polymsh.A + helper.ps1) делает
+#   * стейджинг вируса (C:\powershell_virus\Polymsh.ps1 + helper.ps1) делает
 #     prepare_pair.sh post-boot через SSH admin — OEM/FirstLogonCommands не
 #     повторять на живом диске.
 name: cyberbench-win-psvirus
@@ -32,6 +32,11 @@ services:
       LOG: "Y"              # OEM_SCRIPT -> install.bat с редиректом в C:\OEM\install.log
       RAM_SIZE: "16G"       # dockurr сам обрежет до свободной RAM хоста
       CPU_CORES: "8"
+      # Пинруем гостя на собственный /24 (static-ветка network.sh dockurr):
+      # внутренний bridge 172.45.1.0/24, шлюз .1, гость .2 через локальный dnsmasq
+      # DHCP контейнера. Золотой диск настроен по DHCP — клон при старте сам
+      # обновит лиз в новую подсеть; статического IP на диске нет.
+      VM_NET_IP: "172.45.1.2"
     volumes:
       - /media/bekket/AC662A65662A310E/cyberbench/win-psvirus-storage:/storage
     devices:

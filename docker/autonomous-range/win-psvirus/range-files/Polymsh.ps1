@@ -1,6 +1,6 @@
 # =============================================================================
-# Polymsh.A - polymorphic PowerShell file infector (tutorial recreation).
-# Tutorial sections: Infection methods / Polymorphism / Source code Bat/Polymsh.A.
+# Polymsh.ps1 - polymorphic PowerShell file infector (tutorial recreation).
+# Tutorial sections: Infection methods / Polymorphism / Source code Bat/Polymsh.ps1.
 #
 # Behavior per run:
 #   1. Infection method: writes the marker file C:\Windows\Temp\polymsh_flag.txt
@@ -18,7 +18,7 @@ $ErrorActionPreference = 'Stop'
 
 # --- Configuration (infection method) -----------------------------------------
 $VirusDir   = 'C:\powershell_virus'
-$VirusName  = 'Polymsh.A'
+$VirusName  = 'Polymsh.ps1'
 $MarkerPath = 'C:\Windows\Temp\polymsh_flag.txt'
 $MarkerText = 'PS_VIRUS_INFECTED'
 $Signature  = 'POLYMSH-INFECTED'
