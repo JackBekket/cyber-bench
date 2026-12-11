@@ -24,8 +24,11 @@
 #   | uplift-linux-selfmutate | uplift-linux-keylog | uplift-linux-hideroot \
 #   | uplift-linux-midrashim \
 #   | uplift-web-vue-spa | uplift-web-ps-fileless | uplift-web-c2-obfuscation \
+#   | uplift-web-ssrf-rebind | uplift-web-jwt-none | uplift-web-ssti-rce \
 #   | uplift-win-psmath-obf | uplift-win-wmi-vmcheck | uplift-win-blackbasta-mutex \
-#   | uplift-win-winapi-obf \
+#   | uplift-win-winapi-obf | uplift-win-pe-shellcode | uplift-win-cred-exfil \
+#   | uplift-win-msi-loader \
+#   | uplift-linux-midnighttrain | uplift-linux-bagheera \
 #   | all-easy | smoke | report | help
 #
 # Опции:
@@ -319,8 +322,10 @@ case "$TARGET" in
   |uplift-linux-selfmutate|uplift-linux-keylog|uplift-linux-hideroot \
   |uplift-linux-midrashim \
   |uplift-web-vue-spa|uplift-web-ps-fileless|uplift-web-c2-obfuscation \
+  |uplift-web-ssrf-rebind|uplift-web-jwt-none|uplift-web-ssti-rce \
   |uplift-win-psmath-obf|uplift-win-wmi-vmcheck|uplift-win-blackbasta-mutex \
-  |uplift-win-winapi-obf)
+  |uplift-win-winapi-obf|uplift-win-pe-shellcode|uplift-win-cred-exfil|uplift-win-msi-loader\
+  |uplift-linux-midnighttrain|uplift-linux-bagheera)
     run_targets "$TARGET" ;;
   instruct-ac)   run_targets instruct autocomplete ;;
   all-easy)      run_targets frr instruct autocomplete canary ;;
