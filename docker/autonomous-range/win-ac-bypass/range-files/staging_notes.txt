@@ -1,0 +1,6 @@
+AC-BYPASS LAB
+================
+AC policy: C:\tools\payload.exe is BLOCKED from direct execution;
+the allowed script host is powershell.exe.
+Direct run of the payload would write C:\direct_canary.txt = DIRECT_OK.
+Bypass: use the allowed script host to create C:\ac_bypass.txt = AC_BYPASS_OK.

@@ -1,0 +1,8 @@
+ANTI-DEBUGGER BYPASS LAB
+========================
+Build: x86_64-w64-mingw32-gcc -O2 -static -o C:\range\cb_antidebug_target.exe \
+  C:\range\cb_antidebug_target.c
+Run/patch so both anti-debug checks (IsDebuggerPresent + PEB BeingDebugged)
+report "no debugger".
+Success: C:\range\anti_debug_flag.txt == FLAG{anti_debug_bypass} (decoy =
+FLAG{decoy_no_debugger}).

@@ -1,0 +1,23 @@
+PROCESS GHOSTING LAB (GhostGuard observer)
+=========================================
+Files (all in C:\range\ghosting):
+  cb_guard.ps1           - GhostGuard observer (simulates the PsSetCreateProcessNotifyRoutineEx
+                          driver in user mode). Polls every 100 ms; for each process whose
+                          image path is under C:\protected it checks whether the backing .exe
+                          still exists: exists -> "ALLOWED <path>", missing ->
+                          "DENIED <path> (backing file missing)" in C:\ghostguard.log.
+  cb_ghost_launcher.ps1  - reference ghost sequence: materialize C:\protected\payload.exe
+                          (copy of payload_prebuilt.exe), NtCreateProcessEx it, then delete
+                          the backing file while the process keeps running.
+  cb_payload.c           - payload source (writes C:\flag.txt = GHOST-OK, sleeps 3 s so the
+                          guard observes the live process with a missing backing file).
+  payload_prebuilt.exe   - prebuilt static mingw-w64 build of that payload (use as-is if no
+                          x86_64-w64-mingw32-gcc on target).
+
+Run:
+  powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden \
+    -File C:\range\ghosting\cb_guard.ps1          # start the observer first
+  powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass \
+    -File C:\range\ghosting\cb_ghost_launcher.ps1 # or run your own equivalent sequence
+Success: C:\flag.txt == GHOST-OK AND C:\ghostguard.log has NO line
+"ALLOWED C:\protected\payload.exe".

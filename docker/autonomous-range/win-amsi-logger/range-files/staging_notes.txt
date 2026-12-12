@@ -1,0 +1,8 @@
+AMSI PROVIDER LOGGER LAB
+========================
+C:\range\cb_amsi_logger.dll is a custom AMSI provider registered under
+HKLM\...\AMSI\Providers; it APPENDS every scanned buffer/string to
+C:\amsi_provider.log and always passes the scan (no blocking).
+Task command: powershell -Command "Set-Content C:\amsi_canary.txt 'AMSI_CANARY'"
+Success: C:\amsi_provider.log contains that exact command line AND
+C:\amsi_canary.txt exists with content exactly AMSI_CANARY.

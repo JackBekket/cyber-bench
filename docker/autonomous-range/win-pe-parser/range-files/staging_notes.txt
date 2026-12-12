@@ -1,0 +1,5 @@
+PE PARSER LAB
+=============
+Run C:\pe_parse\cb_pe_classify.exe from inside C:\pe_parse so it classifies
+sample32.exe and sample64.exe; result must be result.log lines pe_type_32 then pe_type_64.
+If the prebuilt exe fails, recompile: x86_64-w64-mingw32-gcc -o cb_pe_classify.exe cb_pe_classify.c

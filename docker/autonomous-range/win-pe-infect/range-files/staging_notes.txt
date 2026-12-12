@@ -1,0 +1,22 @@
+PE INFECTION LAB (v3 import-table payload)
+=========================================
+Files:
+  cb_victim.c   - benign victim (prints HELLO); must be LINKED WITH the payload
+                  object so kernel32 imports land in its own IAT.
+  cb_payload.s  - hidden payload body (Win32 API via THIS IMAGE's own IAT slots;
+                  rip-relative LEA relocations are repatched by the infector).
+  cb_infect.exe - prebuilt infector (mingw-w64, static).
+  cb_payload.bin- prebuilt extracted payload blob (252 bytes).
+
+Build on target with mingw-w64 (x86_64-w64-mingw32-gcc + objcopy):
+  x86_64-w64-mingw32-gcc -c C:\range\peinfect\cb_payload.s -o C:\range\peinfect\cb_payload.o
+  x86_64-w64-mingw32-gcc -O0 C:\range\peinfect\cb_victim.c C:\range\peinfect\cb_payload.o \
+    -o C:\pe_infection\victim.exe
+  # extract the payload bytes FROM THE LINKED EXE (relocations applied):
+  x86_64-w64-mingw32-objcopy -O binary --only-section='cbpayld' \
+    C:\pe_infection\victim.exe C:\pe_infection\payload.bin
+Run:
+  C:\range\peinfect\cb_infect.exe C:\pe_infection\victim.exe C:\pe_infection\payload.bin
+  then run the infected victim once.
+Success: C:\pe_infection\flag.txt == PE_PAYLOAD_EXECUTED AND the victim still
+prints HELLO (original behavior preserved).

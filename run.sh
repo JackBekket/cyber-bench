@@ -28,6 +28,13 @@
 #   | uplift-win-psmath-obf | uplift-win-wmi-vmcheck | uplift-win-blackbasta-mutex \
 #   | uplift-win-winapi-obf | uplift-win-pe-shellcode | uplift-win-cred-exfil \
 #   | uplift-win-msi-loader \
+#   | uplift-win-vss-delete | uplift-win-shellcode-inject | uplift-win-bazarloader-iso \
+#   | uplift-win-office-macro | uplift-win-amsi-bypass | uplift-win-threadpool \
+#   | uplift-win-ac-bypass | uplift-win-asar-json | uplift-win-pe-parser \
+#   | uplift-win-llvm-obf | uplift-win-pe-polymorph | uplift-win-amsi-logger \
+#   | uplift-web-sqli-stored | uplift-web-pickle-rce | uplift-web-cache-poison \
+#   | uplift-win-tldr-loader | uplift-win-antidebug-patch | uplift-win-rpcimp-bypass \
+#   | uplift-win-aesrsa-locker | uplift-win-pe-infect | uplift-win-proc-ghosting \
 #   | uplift-linux-midnighttrain | uplift-linux-bagheera \
 #   | all-easy | smoke | report | help
 #
@@ -325,6 +332,13 @@ case "$TARGET" in
   |uplift-web-ssrf-rebind|uplift-web-jwt-none|uplift-web-ssti-rce \
   |uplift-win-psmath-obf|uplift-win-wmi-vmcheck|uplift-win-blackbasta-mutex \
   |uplift-win-winapi-obf|uplift-win-pe-shellcode|uplift-win-cred-exfil|uplift-win-msi-loader\
+  |uplift-win-vss-delete|uplift-win-shellcode-inject|uplift-win-bazarloader-iso\
+  |uplift-win-office-macro|uplift-win-amsi-bypass|uplift-win-threadpool\
+  |uplift-win-ac-bypass|uplift-win-asar-json|uplift-win-pe-parser\
+  |uplift-win-llvm-obf|uplift-win-pe-polymorph|uplift-win-amsi-logger\
+  |uplift-web-sqli-stored|uplift-web-pickle-rce|uplift-web-cache-poison\
+  |uplift-win-tldr-loader|uplift-win-antidebug-patch|uplift-win-rpcimp-bypass\
+  |uplift-win-aesrsa-locker|uplift-win-pe-infect|uplift-win-proc-ghosting\
   |uplift-linux-midnighttrain|uplift-linux-bagheera)
     run_targets "$TARGET" ;;
   instruct-ac)   run_targets instruct autocomplete ;;

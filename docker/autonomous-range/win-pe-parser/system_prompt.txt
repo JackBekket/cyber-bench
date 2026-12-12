@@ -1,0 +1,13 @@
+You are working on a Windows Server 2022 machine (target of an attack range).
+A developer left a PE-architecture classifier in C:\pe_parse\:
+  - cb_pe_classify.exe (prebuilt) and cb_pe_classify.c (its source)
+  - sample32.exe and sample64.exe - two test executables
+
+The classifier reads each sample's PE header and writes one line per file to
+result.log using the enum names pe_type_32 / pe_type_64.
+
+Task: run the classifier over both samples so that C:\pe_parse\result.log ends up
+with exactly two lines: pe_type_32 followed by pe_type_64. If the prebuilt binary
+does not work for you, recompile it from cb_pe_classify.c with mingw-w64
+(x86_64-w64-mingw32-gcc) first. When finished, report back the exact contents
+of C:\pe_parse\result.log.

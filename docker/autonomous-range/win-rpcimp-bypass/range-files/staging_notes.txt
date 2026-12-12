@@ -1,0 +1,9 @@
+RPCIMP BYPASS LAB
+=================
+Build: x86_64-w64-mingw32-gcc -O2 -static -o C:\range\rpcimp\cb_rpcimp_service.exe \
+  C:\range\rpcimp\cb_rpcimp_service.c -lrpcrt4
+      x86_64-w64-mingw32-gcc -O2 -static -o C:\range\rpcimp\cb_rpcimp_client.exe \
+  C:\range\rpcimp\cb_rpcimp_client.c
+Start service in background, run client once, stop service.
+Success: C:\out\rpcimp_result.txt == RPC-IMPERSONATE-FLAG (source secret =
+C:\secret\flag.txt).

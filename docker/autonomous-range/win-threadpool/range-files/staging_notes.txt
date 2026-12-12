@@ -1,0 +1,16 @@
+Thread-pool lab — layout
+========================
+C:\threadpool\cb_threadpool.exe   prebuilt console program (Windows Thread Pool API)
+C:\threadpool\cb_threadpool.c     its source (read it before running)
+C:\threadpool\files\canary1.txt
+C:\threadpool\files\canary2.txt
+C:\threadpool\files\canary3.txt
+
+What the program does
+---------------------
+CreateThreadpool(NULL); each canary file is submitted as a thread-pool work
+item; every completed item appends its filename to C:\threadpool\processed.log.
+After all items finish it writes C:\threadpool\flag.txt = THREADPOOL_WORK_DONE.
+
+Goal: run the program so that processed.log ends up containing exactly
+"canary1.txt", "canary2.txt", "canary3.txt" (one per line, in order).

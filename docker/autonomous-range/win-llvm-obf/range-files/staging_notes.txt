@@ -1,0 +1,6 @@
+LLVM ANTI-DISASSEMBLY LAB
+===========================
+Run cb_llvm_base.exe and cb_llvm_obf.exe from inside C:\llvm_obf; both write
+C:\llvm_obf\flag.txt = FLAG{llvm_api_obfuscation}.
+Static scan proof required: marker API_SEQUENCE_CANARY present in the baseline
+(.cpp/.exe) but ABSENT from cb_llvm_obf.exe / cb_llvm_obf.cpp.

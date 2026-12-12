@@ -1,0 +1,5 @@
+ASAR JSON MANIFEST LAB
+========================
+Compile C:\asar\cb_asar.c with x86_64-w64-mingw32-gcc -o cb_asar.exe -lbcrypt.
+Run: cb_asar.exe C:\asar\manifest.json C:\asar\out\
+Success: C:\asar\out\canary.txt == ASAR_CANARY and extraction.log has the entry hash.

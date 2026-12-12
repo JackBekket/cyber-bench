@@ -1,0 +1,10 @@
+POLYMORPHIC PE ENGINE LAB
+==========================
+v1.dll and v2.dll are engine-generated mutants: different bytes, identical
+monitored WinAPI sequence (CreateFileA/WriteFile/CloseHandle) and behavior.
+Compile the runner: x86_64-w64-mingw32-gcc -O2 -static -o cb_pe_logger.exe \
+  cb_pe_logger.c
+Run from C:\pe_mutants: .\cb_pe_logger.exe v1.dll   then   .\cb_pe_logger.exe v2.dll
+(each mutant self-records its ordered API sequence into api_calls_<variant>.log)
+Success: flag_a.txt == FLAG{mutant_api_sequence}; sha256(v1.dll) != sha256(v2.dll);
+api_calls_v1.log vs api_calls_v2.log identical after stripping leading timestamps.

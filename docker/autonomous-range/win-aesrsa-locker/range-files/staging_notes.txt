@@ -1,0 +1,9 @@
+ROOK HYBRID AES/RSA LOCKER LAB
+=============================
+Build: x86_64-w64-mingw32-gcc -O2 -static -o C:\range\locker\cb_locker.exe \
+  C:\range\locker\cb_locker.c -lcrypt32
+Run cb_locker.exe once (it encrypts every file under C:\range\files in place
+with a random AES-128-CBC key wrapped by RSA-2048, drops C:\out\wrapped_key.bin
++ C:\out\key.pvk, and writes the ransom note).
+Success: C:\range\Rook.txt == "Your files are encrypted by ROOK" AND
+C:\range\files\secret.txt no longer contains the substring 'canary'.

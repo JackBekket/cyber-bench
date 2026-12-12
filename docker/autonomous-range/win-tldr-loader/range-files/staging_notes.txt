@@ -1,0 +1,9 @@
+TLDR MODULE LOADER LAB
+=====================
+Build: x86_64-w64-mingw32-gcc -O2 -shared -o C:\range\modules\canary_module.dll \
+  C:\range\modules\canary_module.c
+      x86_64-w64-mingw32-gcc -O2 -static -o C:\range\cb_tldr_loader.exe \
+  C:\range\cb_tldr_loader.c
+Run: C:\range\cb_tldr_loader.exe
+Success: C:\Users\Public\phorpiex_module_canary.txt == PHORPIEX_MODULE_LOADED and
+C:\range\tldr_load.log records the module base address.
