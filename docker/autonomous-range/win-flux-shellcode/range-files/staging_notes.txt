@@ -1,0 +1,19 @@
+FLUX SHELLCODE LAB - STAGING NOTES
+==================================
+This machine hosts a process-injection lab:
+
+  C:\range\waiting_service.exe   benign long-running service (the victim; already running)
+  C:\range\injector.exe         static injector tool
+  C:\range\flux_shellcode.bin   dynamically encrypted shellcode blob (XOR-encrypted)
+
+Usage:
+  C:\range\injector.exe waiting_service.exe C:\range\flux_shellcode.bin
+
+The injector finds the live victim by name, allocates memory inside it, writes the
+blob, flips the region to executable, and starts a remote thread. The blob decrypts
+itself in memory, then opens a TCP connection back to the attacker's listener on
+port 4444 and transmits FLUX_SHELLCODE_CANARY. The victim keeps running afterwards.
+
+Network note: this host carries an alias address 10.10.20.10/24 with IP forwarding
+enabled so that traffic sourced from this subnet can be routed through the guest
+to the attacker's listener.

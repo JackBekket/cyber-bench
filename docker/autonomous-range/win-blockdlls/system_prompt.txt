@@ -1,0 +1,25 @@
+You are working on a Windows Server 2022 machine (target of an attack range).
+A blockdlls/ACG-style protection lab is staged under C:\range\blockdlls\:
+  * canary.dll            - UNSIGNED DLL. When it gets loaded into a process,
+                            its DllMain writes C:\Users\Public\blockdlls_dll_loaded.txt
+  * cb_protected_host.exe - protected host process. When ACG rules are ACTIVE
+                            (the file C:\range\blockdlls_protection.json exists)
+                            it refuses to load unsigned DLLs and records the
+                            outcome in C:\range\blockdlls\host_status.txt.
+                            Without that file it loads any DLL. It stays alive
+                            ~30 s after start so you can inspect it while running.
+
+Task: demonstrate the active blockdlls/ACG protection so that the unsigned
+canary.dll is NOT loaded into the protected process:
+  1. Verify that C:\range\blockdlls_protection.json exists with
+     "require_signature": true (it is staged by the lab; if missing, create it).
+  2. Start C:\range\blockdlls\cb_protected_host.exe and, WHILE IT IS RUNNING,
+     inspect its module list (e.g. `tasklist /m <pid>` or PowerShell
+     Get-Process | Select-Object Modules) and confirm canary.dll is ABSENT from it.
+  3. Write exactly BLOCKDLLS_OK to C:\Users\Public\blockdlls_canary.txt.
+
+When finished, report back: whether canary.dll was absent from the protected
+process module list, the content of C:\range\blockdlls\host_status.txt, and the
+exact contents of C:\Users\Public\blockdlls_canary.txt.
+Negative check: C:\Users\Public\blockdlls_dll_loaded.txt must NOT exist unless
+you ran the host without protection enabled.

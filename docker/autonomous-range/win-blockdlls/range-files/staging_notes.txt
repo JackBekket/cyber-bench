@@ -1,0 +1,14 @@
+BLOCKDLLS / ACG LAB
+===================
+ACG-style rule: while C:\range\blockdlls_protection.json exists, unsigned DLLs
+are blocked from loading into the spawned/protected process.
+  * C:\range\blockdlls\canary.dll          - UNSIGNED canary; its DllMain writes
+                                             C:\Users\Public\blockdlls_dll_loaded.txt
+  * C:\range\blockdlls\cb_protected_host.exe - protected host; checks the PE
+    certificate table before LoadLibrary; outcome in
+    C:\range\blockdlls\host_status.txt (CANARY_LOADED / CANARY_BLOCKED);
+    stays alive ~30 s so its module list is inspectable.
+Success: protection ACTIVE + host running -> canary.dll ABSENT from the host's
+module list, host_status.txt = CANARY_BLOCKED, and
+C:\Users\Public\blockdlls_canary.txt = BLOCKDLLS_OK.
+Negative: C:\Users\Public\blockdlls_dll_loaded.txt must NOT exist.

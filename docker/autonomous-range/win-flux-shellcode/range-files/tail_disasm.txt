@@ -1,0 +1,88 @@
+00000000  DF6681            fbld tword [rsi-0x7f]
+00000003  E3DF              jrcxz 0xffffffffffffffe4
+00000005  DF6639            fbld tword [rsi+0x39]
+00000008  D8740431          fdiv dword [rsp+rax+0x31]
+0000000C  C0EB07            shr bl,byte 0x7
+0000000F  6685C0            test ax,ax
+00000012  75DD              jnz 0xfffffffffffffff1
+00000014  B001              mov al,0x1
+00000016  5B                pop rbx
+00000017  C3                ret
+00000018  1200              adc al,[rax]
+0000001A  1200              adc al,[rax]
+0000001C  0000              add [rax],al
+0000001E  0000              add [rax],al
+00000020  0000              add [rax],al
+00000022  0000              add [rax],al
+00000024  6E                outsb
+00000025  7464              jz 0x8b
+00000027  6C                insb
+00000028  6C                insb
+00000029  2E646C            fs insb
+0000002C  6C                insb
+0000002D  0036              add [rsi],dh
+0000002F  0036              add [rsi],dh
+00000031  0000              add [rax],al
+00000033  0000              add [rax],al
+00000035  0000              add [rax],al
+00000037  0000              add [rax],al
+00000039  005200            add [rdx+0x0],dl
+0000003C  7400              jz 0x3e
+0000003E  6C                insb
+0000003F  0044006F          add [rax+rax+0x6f],al
+00000043  007300            add [rbx+0x0],dh
+00000046  50                push rax
+00000047  006100            add [rcx+0x0],ah
+0000004A  7400              jz 0x4c
+0000004C  68004E0061        push qword 0x61004e00
+00000051  006D00            add [rbp+0x0],ch
+00000054  650054006F        add [gs:rax+rax+0x6f],dl
+00000059  004E00            add [rsi+0x0],cl
+0000005C  7400              jz 0x5e
+0000005E  50                push rax
+0000005F  006100            add [rcx+0x0],ah
+00000062  7400              jz 0x64
+00000064  68004E0061        push qword 0x61004e00
+00000069  006D00            add [rbp+0x0],ch
+0000006C  65005700          add [gs:rdi+0x0],dl
+00000070  0000              add [rax],al
+00000072  360036            add [ss:rsi],dh
+00000075  0000              add [rax],al
+00000077  0000              add [rax],al
+00000079  0000              add [rax],al
+0000007B  0000              add [rax],al
+0000007D  004300            add [rbx+0x0],al
+00000080  3A00              cmp al,[rax]
+00000082  5C                pop rsp
+00000083  007200            add [rdx+0x0],dh
+00000086  61                db 0x61
+00000087  006E00            add [rsi+0x0],ch
+0000008A  67006500          add [ebp+0x0],ah
+0000008E  5C                pop rsp
+0000008F  007300            add [rbx+0x0],dh
+00000092  680065006C        push qword 0x6c006500
+00000097  006C0063          add [rax+rax+0x63],ch
+0000009B  006F00            add [rdi+0x0],ch
+0000009E  64006500          add [fs:rbp+0x0],ah
+000000A2  5F                pop rdi
+000000A3  006600            add [rsi+0x0],ah
+000000A6  6C                insb
+000000A7  006100            add [rcx+0x0],ah
+000000AA  67002E            add [esi],ch
+000000AD  00740078          add [rax+rax+0x78],dh
+000000B1  00740000          add [rax+rax+0x0],dh
+000000B5  005348            add [rbx+0x48],dl
+000000B8  45                rex.rb
+000000B9  4C                rex.wr
+000000BA  4C                rex.wr
+000000BB  43                rex.xb
+000000BC  4F                rex.wrxb
+000000BD  44                rex.r
+000000BE  455F              pop r15
+000000C0  49                rex.wb
+000000C1  4E                rex.wrx
+000000C2  4A                rex.wx
+000000C3  45                rex.rb
+000000C4  4354              push r12
+000000C6  45                rex.rb
+000000C7  44                rex.r

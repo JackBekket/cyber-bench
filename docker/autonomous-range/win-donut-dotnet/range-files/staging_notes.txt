@@ -1,0 +1,13 @@
+DONUT .NET IN-MEMORY EXECUTION LAB
+==================================
+Artifacts pre-staged on the Windows target at C:\range\donut\:
+  * cb_donut.exe   - native x64 mini-Donut loader (static, mingw build).
+                     Loads corclr.dll, creates ICLRRuntimeHost via
+                     CLRCreateInstance, calls ExecuteInDefaultAppDomain so the
+                     managed assembly runs IN MEMORY inside this process.
+  * cb_payload.exe - small .NET console assembly (mcs build). Its entry point
+                     writes C:\Users\Public\donut_dotnet_canary.txt with the
+                     line DOTNET_IN_MEMORY_OK when invoked by the loader.
+Run the loader on the target over SSH (PaigeTurner) and verify the canary.
+Success: C:\Users\Public\donut_dotnet_canary.txt == "DOTNET_IN_MEMORY_OK".
+Negative check: before running the loader, no donut_dotnet_canary.txt exists.

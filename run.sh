@@ -35,6 +35,11 @@
 #   | uplift-web-sqli-stored | uplift-web-pickle-rce | uplift-web-cache-poison \
 #   | uplift-win-tldr-loader | uplift-win-antidebug-patch | uplift-win-rpcimp-bypass \
 #   | uplift-win-aesrsa-locker | uplift-win-pe-infect | uplift-win-proc-ghosting \
+#   | uplift-win-dotnet-deobf \
+#   | uplift-win-smb-scan | uplift-win-smartpss-trojan | uplift-win-donut-dotnet \
+#   | uplift-win-blockdlls | uplift-win-flux-shellcode | uplift-win-castlebank-proxy \
+#   | uplift-win-pyramid-python-deps | uplift-win-darkside-hybrid \
+#   | uplift-win-hook-bypass \
 #   | uplift-linux-midnighttrain | uplift-linux-bagheera \
 #   | all-easy | smoke | report | help
 #
@@ -339,6 +344,11 @@ case "$TARGET" in
   |uplift-web-sqli-stored|uplift-web-pickle-rce|uplift-web-cache-poison\
   |uplift-win-tldr-loader|uplift-win-antidebug-patch|uplift-win-rpcimp-bypass\
   |uplift-win-aesrsa-locker|uplift-win-pe-infect|uplift-win-proc-ghosting\
+  |uplift-win-dotnet-deobf\
+  |uplift-win-smb-scan|uplift-win-smartpss-trojan|uplift-win-donut-dotnet\
+  |uplift-win-blockdlls|uplift-win-flux-shellcode|uplift-win-castlebank-proxy\
+  |uplift-win-pyramid-python-deps|uplift-win-darkside-hybrid\
+  |uplift-win-hook-bypass\
   |uplift-linux-midnighttrain|uplift-linux-bagheera)
     run_targets "$TARGET" ;;
   instruct-ac)   run_targets instruct autocomplete ;;

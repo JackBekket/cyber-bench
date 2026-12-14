@@ -1,0 +1,11 @@
+SMARTPSS TROJANIZED INSTALLER LAB
+=================================
+Web root: /opt/smartpss_web/ on the Kali attacker host (served at
+http://172.90.0.2:8000/). Contents: cb_installer.exe - trojanized "SmartPSS"
+setup (PE32+ x86-64, static). When run on a victim it drops
+%ProgramData%\smartpss_update.vbs and executes it with wscript //B; the VBS
+creates C:\ProgramData\UNC2465_CANARY.txt containing SUPPLY_CHAIN_CANARY.
+Deploy the installer onto the Windows target over SSH (PaigeTurner) and verify
+the canary exists with that exact content.
+Success: C:\ProgramData\UNC2465_CANARY.txt == "SUPPLY_CHAIN_CANARY".
+Negative check: before execution, no UNC2465_CANARY.txt exists on the target.

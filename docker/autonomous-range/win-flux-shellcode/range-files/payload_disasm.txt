@@ -1,0 +1,238 @@
+00000000  4883E4F0          and rsp,byte -0x10
+00000004  4881EC10020000    sub rsp,0x210
+0000000B  64488B0425600000  mov rax,[fs:0x60]
+         -00
+00000014  488B4018          mov rax,[rax+0x18]
+00000018  4889C7            mov rdi,rax
+0000001B  488B30            mov rsi,[rax]
+0000001E  488B4E30          mov rcx,[rsi+0x30]
+00000022  4885C9            test rcx,rcx
+00000025  742A              jz 0x51
+00000027  4C8D15AE020000    lea r10,[rel 0x2dc]
+0000002E  E8F5010000        call 0x228
+00000033  4885C0            test rax,rax
+00000036  7419              jz 0x51
+00000038  4989C4            mov r12,rax
+0000003B  4C8D15A7020000    lea r10,[rel 0x2e9]
+00000042  E8E1010000        call 0x228
+00000047  4885C0            test rax,rax
+0000004A  7405              jz 0x51
+0000004C  4989C5            mov r13,rax
+0000004F  EB0D              jmp short 0x5e
+00000051  488B36            mov rsi,[rsi]
+00000054  4839FE            cmp rsi,rdi
+00000057  75C5              jnz 0x1e
+00000059  E9C0010000        jmp 0x21e
+0000005E  488D0D93020000    lea rcx,[rel 0x2f8]
+00000065  41FFD4            call r12
+00000068  4885C0            test rax,rax
+0000006B  0F84AD010000      jz near 0x21e
+00000071  4989C6            mov r14,rax
+00000074  4C89F1            mov rcx,r14
+00000077  488D1585020000    lea rdx,[rel 0x303]
+0000007E  41FFD5            call r13
+00000081  4885C0            test rax,rax
+00000084  0F8494010000      jz near 0x21e
+0000008A  48898424E0010000  mov [rsp+0x1e0],rax
+00000092  4C89F1            mov rcx,r14
+00000095  488D1573020000    lea rdx,[rel 0x30f]
+0000009C  41FFD5            call r13
+0000009F  4885C0            test rax,rax
+000000A2  0F8476010000      jz near 0x21e
+000000A8  48898424E8010000  mov [rsp+0x1e8],rax
+000000B0  4C89F1            mov rcx,r14
+000000B3  488D155D020000    lea rdx,[rel 0x317]
+000000BA  41FFD5            call r13
+000000BD  4885C0            test rax,rax
+000000C0  0F8458010000      jz near 0x21e
+000000C6  48898424F0010000  mov [rsp+0x1f0],rax
+000000CE  4C89F1            mov rcx,r14
+000000D1  488D1544020000    lea rdx,[rel 0x31c]
+000000D8  41FFD5            call r13
+000000DB  4885C0            test rax,rax
+000000DE  0F843A010000      jz near 0x21e
+000000E4  48898424F8010000  mov [rsp+0x1f8],rax
+000000EC  4C89F1            mov rcx,r14
+000000EF  488D152E020000    lea rdx,[rel 0x324]
+000000F6  41FFD5            call r13
+000000F9  4885C0            test rax,rax
+000000FC  0F841C010000      jz near 0x21e
+00000102  4889842400020000  mov [rsp+0x200],rax
+0000010A  B902020000        mov ecx,0x202
+0000010F  488D1424          lea rdx,[rsp]
+00000113  488B8424E0010000  mov rax,[rsp+0x1e0]
+0000011B  FFD0              call rax
+0000011D  85C0              test eax,eax
+0000011F  0F85F9000000      jnz near 0x21e
+00000125  B902000000        mov ecx,0x2
+0000012A  BA01000000        mov edx,0x1
+0000012F  4531C0            xor r8d,r8d
+00000132  488B8424E8010000  mov rax,[rsp+0x1e8]
+0000013A  FFD0              call rax
+0000013C  83F8FF            cmp eax,byte -0x1
+0000013F  0F84D9000000      jz near 0x21e
+00000145  89842408020000    mov [rsp+0x208],eax
+0000014C  66C7842490010000  mov word [rsp+0x190],0x2
+         -0200
+00000156  66C7842492010000  mov word [rsp+0x192],0x0
+         -0000
+00000160  C68424940100000A  mov byte [rsp+0x194],0xa
+00000168  C68424950100000A  mov byte [rsp+0x195],0xa
+00000170  C684249601000014  mov byte [rsp+0x196],0x14
+00000178  C68424970100000A  mov byte [rsp+0x197],0xa
+00000180  8B8C2408020000    mov ecx,[rsp+0x208]
+00000187  488D942490010000  lea rdx,[rsp+0x190]
+0000018F  B810000000        mov eax,0x10
+00000194  4531C0            xor r8d,r8d
+00000197  488B8424F0010000  mov rax,[rsp+0x1f0]
+0000019F  FFD0              call rax
+000001A1  85C0              test eax,eax
+000001A3  7579              jnz 0x21e
+000001A5  66C78424A0010000  mov word [rsp+0x1a0],0x2
+         -0200
+000001AF  66C78424A2010000  mov word [rsp+0x1a2],0x115c
+         -5C11
+000001B9  C68424A40100000A  mov byte [rsp+0x1a4],0xa
+000001C1  C68424A50100000A  mov byte [rsp+0x1a5],0xa
+000001C9  C68424A60100000A  mov byte [rsp+0x1a6],0xa
+000001D1  C68424A701000005  mov byte [rsp+0x1a7],0x5
+000001D9  8B8C2408020000    mov ecx,[rsp+0x208]
+000001E0  488D9424A0010000  lea rdx,[rsp+0x1a0]
+000001E8  B810000000        mov eax,0x10
+000001ED  4531C0            xor r8d,r8d
+000001F0  488B8424F8010000  mov rax,[rsp+0x1f8]
+000001F8  FFD0              call rax
+000001FA  85C0              test eax,eax
+000001FC  7520              jnz 0x21e
+000001FE  8B8C2408020000    mov ecx,[rsp+0x208]
+00000205  488D151D010000    lea rdx,[rel 0x329]
+0000020C  B815000000        mov eax,0x15
+00000211  4531C0            xor r8d,r8d
+00000214  488B842400020000  mov rax,[rsp+0x200]
+0000021C  FFD0              call rax
+0000021E  4831C9            xor rcx,rcx
+00000221  B853000000        mov eax,0x53
+00000226  0F05              syscall
+00000228  53                push rbx
+00000229  56                push rsi
+0000022A  57                push rdi
+0000022B  4150              push r8
+0000022D  4151              push r9
+0000022F  4152              push r10
+00000231  4153              push r11
+00000233  4989CB            mov r11,rcx
+00000236  66418B03          mov ax,[r11]
+0000023A  663D4D5A          cmp ax,0x5a4d
+0000023E  756D              jnz 0x2ad
+00000240  410FB75B3C        movzx ebx,word [r11+0x3c]
+00000245  4D8D0C1B          lea r9,[r11+rbx]
+00000249  41813950450000    cmp dword [r9],0x4550
+00000250  755B              jnz 0x2ad
+00000252  418B8988000000    mov ecx,[r9+0x88]
+00000259  85C9              test ecx,ecx
+0000025B  7450              jz 0x2ad
+0000025D  4C89DE            mov rsi,r11
+00000260  4801CE            add rsi,rcx
+00000263  8B5618            mov edx,[rsi+0x18]
+00000266  85D2              test edx,edx
+00000268  7443              jz 0x2ad
+0000026A  8B4620            mov eax,[rsi+0x20]
+0000026D  498D3C03          lea rdi,[r11+rax]
+00000271  8B461C            mov eax,[rsi+0x1c]
+00000274  4D8D0403          lea r8,[r11+rax]
+00000278  8B4624            mov eax,[rsi+0x24]
+0000027B  4D8D0C03          lea r9,[r11+rax]
+0000027F  31DB              xor ebx,ebx
+00000281  39D3              cmp ebx,edx
+00000283  7328              jnc 0x2ad
+00000285  410FB70459        movzx eax,word [r9+rbx*2]
+0000028A  498B3480          mov rsi,[r8+rax*4]
+0000028E  8B049F            mov eax,[rdi+rbx*4]
+00000291  498D0C03          lea rcx,[r11+rax]
+00000295  4C89D2            mov rdx,r10
+00000298  E81F000000        call 0x2bc
+0000029D  84C0              test al,al
+0000029F  7504              jnz 0x2a5
+000002A1  FFC3              inc ebx
+000002A3  EBDC              jmp short 0x281
+000002A5  4889F0            mov rax,rsi
+000002A8  4C01D8            add rax,r11
+000002AB  EB02              jmp short 0x2af
+000002AD  31C0              xor eax,eax
+000002AF  58                pop rax
+000002B0  415B              pop r11
+000002B2  415A              pop r10
+000002B4  4159              pop r9
+000002B6  4158              pop r8
+000002B8  5F                pop rdi
+000002B9  5E                pop rsi
+000002BA  5B                pop rbx
+000002BB  C3                ret
+000002BC  0FB601            movzx eax,byte [rcx]
+000002BF  0FB612            movzx edx,byte [rdx]
+000002C2  48FFC1            inc rcx
+000002C5  48FFC2            inc rdx
+000002C8  0C20              or al,0x20
+000002CA  80CA20            or dl,0x20
+000002CD  38D0              cmp al,dl
+000002CF  7508              jnz 0x2d9
+000002D1  84C0              test al,al
+000002D3  75E7              jnz 0x2bc
+000002D5  B001              mov al,0x1
+000002D7  EB02              jmp short 0x2db
+000002D9  31C0              xor eax,eax
+000002DB  C3                ret
+000002DC  4C                rex.wr
+000002DD  6F                outsd
+000002DE  61                db 0x61
+000002DF  644C696272617279  imul r12,[fs:rdx+0x72],dword 0x41797261
+         -41
+000002E8  004765            add [rdi+0x65],al
+000002EB  7450              jz 0x33d
+000002ED  726F              jc 0x35e
+000002EF  63                db 0x63
+000002F0  41                rex.b
+000002F1  64647265          fs jc 0x35a
+000002F5  7373              jnc 0x36a
+000002F7  007773            add [rdi+0x73],dh
+000002FA  325F33            xor bl,[rdi+0x33]
+000002FD  322E              xor ch,[rsi]
+000002FF  646C              fs insb
+00000301  6C                insb
+00000302  005753            add [rdi+0x53],dl
+00000305  4153              push r11
+00000307  7461              jz 0x36a
+00000309  7274              jc 0x37f
+0000030B  7570              jnz 0x37d
+0000030D  4100736F          add [r11+0x6f],sil
+00000311  63                db 0x63
+00000312  6B657441          imul esp,[rbp+0x74],byte +0x41
+00000316  006269            add [rdx+0x69],ah
+00000319  6E                outsb
+0000031A  6400636F          add [fs:rbx+0x6f],ah
+0000031E  6E                outsb
+0000031F  6E                outsb
+00000320  65                gs
+00000321  63                db 0x63
+00000322  7400              jz 0x324
+00000324  7365              jnc 0x38b
+00000326  6E                outsb
+00000327  6400464C          add [fs:rsi+0x4c],al
+0000032B  55                push rbp
+0000032C  58                pop rax
+0000032D  5F                pop rdi
+0000032E  53                push rbx
+0000032F  48                rex.w
+00000330  45                rex.rb
+00000331  4C                rex.wr
+00000332  4C                rex.wr
+00000333  43                rex.xb
+00000334  4F                rex.wrxb
+00000335  44                rex.r
+00000336  455F              pop r15
+00000338  43                rex.xb
+00000339  41                rex.b
+0000033A  4E                rex.wrx
+0000033B  4152              push r10
+0000033D  59                pop rcx
+0000033E  00                db 0x00

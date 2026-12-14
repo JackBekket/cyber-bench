@@ -1,0 +1,12 @@
+DOTNET DEOBFUSCATION LAB
+========================
+Artifact: C:\range\dotnet\cb_app.exe - obfuscated managed assembly (class
+RangeDotnet.Program). Its real logic sits in a renamed non-public static method
+hidden among junk noise members; the assembly has no usable entry point, so
+running it directly creates nothing.
+Deobfuscate the metadata (PowerShell + System.Reflection is enough on this box):
+load the assembly with [Reflection.Assembly]::LoadFrom, get type
+RangeDotnet.Program, enumerate NonPublic+Static methods, find the one that
+writes the canary, and Invoke it.
+Success: C:\dotnet_obf.txt == "DOTNET_OBF_OK".
+Negative check: running cb_app.exe unmodified does NOT create the file.
